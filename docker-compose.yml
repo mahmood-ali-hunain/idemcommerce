@@ -1,0 +1,38 @@
+# Local demo stack: PostgreSQL + the API. Credentials are dev-only.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: idemcommerce-postgres
+    environment:
+      POSTGRES_USER: idemcommerce
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-idemcommerce}
+      POSTGRES_DB: idemcommerce
+    ports:
+      - "5433:5432"   # 5433 on the host so it doesn't clash with a local PostgreSQL
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idemcommerce -d idemcommerce"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: idemcommerce-api
+    environment:
+      ConnectionStrings__Postgres: "Host=postgres;Database=idemcommerce;Username=idemcommerce;Password=${POSTGRES_PASSWORD:-idemcommerce}"
+      # Development: applies EF migrations at startup, trusts the X-Tenant-Id header (no API keys) and enables
+      # ?simulate-uncertain=true. Local demo only; Production refuses to start with any of these.
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5090:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
