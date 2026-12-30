@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <!-- The published package from nuget.org: deliberately NOT a ProjectReference. -->
-    <PackageReference Include="IdemPipeline" Version="0.1.0" />
+    <PackageReference Include="IdemPipeline" Version="0.2.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

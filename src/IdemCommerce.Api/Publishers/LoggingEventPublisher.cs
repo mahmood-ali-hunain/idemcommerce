@@ -1,25 +1,18 @@
-using IdemPipeline.Inbox;
 using IdemPipeline.Outbox;
 
 namespace IdemCommerce.Api.Publishers;
 
 /// <summary>
-/// The app's <see cref="IEventPublisher"/>: the "transport" step (here only a log line, a real system would call a
-/// broker) followed by delivery to the in-process inbox consumers.
-///
-/// <c>AddIdemPipelineInbox()</c> registers IdemPipeline's inbox-aware publisher as THE publisher; registering a
-/// custom publisher after it would silently bypass the inbox and the consumers. So this one delegates to
-/// <see cref="InboxAwareEventPublisher"/> (public, registered explicitly in Program.cs) after its own work.
+/// The app's transport: here only a log line, a real system would call a broker. Registered with
+/// <c>AddIdemPipelinePublisher&lt;T&gt;()</c>, which wraps it so delivery to the inbox consumers still happens.
 /// </summary>
-public sealed partial class LoggingEventPublisher(
-    ILogger<LoggingEventPublisher> logger,
-    InboxAwareEventPublisher inbox) : IEventPublisher
+public sealed partial class LoggingEventPublisher(ILogger<LoggingEventPublisher> logger) : IEventPublisher
 {
-    public async Task PublishAsync(OutboxMessage message, CancellationToken ct)
+    public Task PublishAsync(OutboxMessage message, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(message);
         LogPublishing(logger, message.Id, message.EventType, message.AggregateType, message.AggregateId, message.SequenceNumber);
-        await inbox.PublishAsync(message, ct);
+        return Task.CompletedTask;
     }
 
     // Ids only, never the payload.

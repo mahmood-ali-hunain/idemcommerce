@@ -46,11 +46,10 @@ builder.Services.AddIdemPipelineDlq();
 builder.Services.AddIdemPipelineReconciliation(o => builder.Configuration.GetSection(OutboxReconciliationOptions.SectionName).Bind(o));
 builder.Services.AddIdemPipelinePruning(o => builder.Configuration.GetSection(PruningOptions.SectionName).Bind(o));
 
-// The inbox consumer, and our publisher. AddIdemPipelineInbox() made InboxAwareEventPublisher THE publisher;
-// our publisher wraps it (see LoggingEventPublisher) so the inbox and consumers keep running.
+// The inbox consumer, and our transport. AddIdemPipelinePublisher<T>() wraps LoggingEventPublisher with the
+// inbox-aware publisher so the inbox and consumers keep running.
 builder.Services.AddScoped<IInboxConsumer, OrderNotificationConsumer>();
-builder.Services.AddScoped<InboxAwareEventPublisher>();
-builder.Services.AddScoped<IEventPublisher, IdemCommerce.Api.Publishers.LoggingEventPublisher>();
+builder.Services.AddIdemPipelinePublisher<IdemCommerce.Api.Publishers.LoggingEventPublisher>();
 
 builder.Services.AddSingleton<IPaymentGateway, SimulatedPaymentGateway>();
 builder.Services.AddIdemPipelineHealthChecks();

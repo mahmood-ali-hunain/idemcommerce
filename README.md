@@ -124,7 +124,7 @@ dotnet test        # needs Docker: each run starts a throwaway postgres:16-alpin
 
 ## Notes / known limits
 
-- **Publisher composition.** `AddIdemPipelineInbox()` installs `InboxAwareEventPublisher` as *the* `IEventPublisher`; registering a custom publisher afterwards would silently bypass the inbox and the consumers. `Publishers/LoggingEventPublisher` therefore does its own "transport" step (a log line) and then delegates to `InboxAwareEventPublisher`, which Program.cs registers explicitly.
+- **Publisher composition.** `AddIdemPipelinePublisher<LoggingEventPublisher>()` (IdemPipeline 0.2.x) wraps the app's transport (`Publishers/LoggingEventPublisher`, a log line standing in for a broker) with the inbox-aware publisher, so the inbox and consumers keep running.
 - Refunds validate order / payment / amount / currency per request but do not check the *cumulative* refunded amount (needs a row lock; same limit as IdemPipeline's sample).
 - No rate limiting is configured (the admin endpoints are mapped with `UseRateLimiting = false`).
 
