@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/mahmood-ali-hunain/idemcommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmood-ali-hunain/idemcommerce/actions/workflows/ci.yml)
 
-A small order / payment / refund / notification backend that proves the **published** [IdemPipeline](https://www.nuget.org/packages/IdemPipeline) `0.1.0` NuGet package works end to end in a fresh ASP.NET Core (.NET 10) + PostgreSQL app.
+A small order / payment / refund / notification backend that proves the **published** [IdemPipeline](https://www.nuget.org/packages/IdemPipeline) `0.2.1` NuGet package works end to end in a fresh ASP.NET Core (.NET 10) + PostgreSQL app.
 
 IdemPipeline is consumed with a plain `PackageReference` restored from nuget.org (never a project reference):
 
 ```xml
-<PackageReference Include="IdemPipeline" Version="0.1.0" />
+<PackageReference Include="IdemPipeline" Version="0.2.1" />
 ```
 
 No frontend, no real payment gateway (it is simulated), no extra auth framework.
